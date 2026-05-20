@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncTask – Secure Task Manager Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Slide-in Toast Notifications Stack -->
+  <div class="toast-container-stack" id="toastContainer"></div>
+
+  <div class="app-container">
+    
+    <!-- Floating Header Navigation (Only shown when authenticated) -->
+    <header id="appHeader" style="display: none;">
+      <div class="logo-section">
+        <h1>SyncTask <span>v1.0</span></h1>
+      </div>
+      <div class="profile-section">
+        <div class="user-badge" id="headerUserBadge">
+          <span class="user-avatar-text" id="avatarLetter" style="width: 24px; height: 24px; border-radius: 50%; background: var(--accent-violet); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: white;">U</span>
+          <span id="headerUserName">Guest User</span>
+          <span class="role-tag user" id="headerUserRole">User</span>
+        </div>
+        <button class="btn-secondary" id="logoutBtn" style="padding: 6px 14px; font-size: 13px;">
+          <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24">
+            <path d="M16 17v-3H9v-4h7V7l5 5-5 5M14 2a2 2 0 0 1 2 2v2h-2V4H5v16h9v-2h2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9z"/>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main style="flex: 1; display: flex; flex-direction: column;">
+      
+      <!-- ================= AUTH VIEW ================= -->
+      <section class="view view-auth auth-wrapper active" id="authView">
+        
+        <!-- Login Card -->
+        <div class="auth-card" id="loginCard">
+          <h2 class="auth-title">Welcome Back</h2>
+          <p class="auth-subtitle">Log in to sync and protect your tasks.</p>
+          
+          <form id="loginForm">
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Email Address</label>
+              <input class="form-control" type="email" id="loginEmail" placeholder="e.g. user@synctask.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Password</label>
+              <input class="form-control" type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+            
+            <button class="btn-primary" type="submit" style="width: 100%; margin-top: 12px;" id="loginSubmitBtn">
+              <span>Sign In</span>
+            </button>
+          </form>
+          
+          <div class="form-footer">
+            Don't have an account? <a href="#" class="form-link" id="showRegisterLink">Create account</a>
+          </div>
+        </div>
+
+        <!-- Register Card (Hidden by default) -->
+        <div class="auth-card" id="registerCard" style="display: none;">
+          <h2 class="auth-title">Get Started</h2>
+          <p class="auth-subtitle">Create your secure profile in seconds.</p>
+          
+          <form id="registerForm">
+            <div class="form-group">
+              <label class="form-label" for="registerName">Full Name</label>
+              <input class="form-control" type="text" id="registerName" placeholder="e.g. John Doe" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="registerEmail">Email Address</label>
+              <input class="form-control" type="email" id="registerEmail" placeholder="e.g. user@synctask.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="registerPassword">Password</label>
+              <input class="form-control" type="password" id="registerPassword" placeholder="••••••••" required autocomplete="new-password">
+              <div class="form-help">
+                Must be at least 8 characters with 1 uppercase, 1 lowercase, 1 number, and 1 special symbol (@$!%*?&#).
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="registerRole">Account Role</label>
+              <select class="form-control" id="registerRole">
+                <option value="user">Standard User (Individual access)</option>
+                <option value="admin">Administrator (Full control override)</option>
+              </select>
+            </div>
+            
+            <button class="btn-primary" type="submit" style="width: 100%; margin-top: 12px;" id="registerSubmitBtn">
+              <span>Create Account</span>
+            </button>
+          </form>
+          
+          <div class="form-footer">
+            Already have an account? <a href="#" class="form-link" id="showLoginLink">Sign in instead</a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= DASHBOARD VIEW ================= -->
+      <section class="view view-dashboard dashboard-grid" id="dashboardView">
+        
+        <!-- Premium Admin Console Card (Admin role only) -->
+        <div class="admin-console-card" id="adminConsole">
+          <div class="admin-console-header">
+            <h3>
+              <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v2h-2V7zm0 4h2v6h-2v-6z"/>
+              </svg>
+              Security Operations Center (Admin Board)
+            </h3>
+            <span class="badge" style="background: hsla(260, 85%, 62%, 0.15); color: hsl(260, 85%, 75%); border: 1px solid hsla(260, 85%, 62%, 0.3);">Active Session</span>
+          </div>
+          <div class="admin-stats-row">
+            <div class="admin-subcard">
+              <h5>Database Mode</h5>
+              <p style="color: var(--color-success);">Atomic JSON File</p>
+            </div>
+            <div class="admin-subcard">
+              <h5>RBAC Rules</h5>
+              <p>Owner Isolation Enforced</p>
+            </div>
+            <div class="admin-subcard">
+              <h5>System Override</h5>
+              <p style="color: var(--priority-high); font-size: 14px; font-weight: 500; margin-top: 4px;">
+                You are currently viewing all users' tasks. You can edit or delete any record globally.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glassmorphic Metrics Card List -->
+        <div class="metrics-row" id="metricsRow">
+          <div class="metric-card">
+            <div class="metric-data">
+              <h4>Total Tasks</h4>
+              <div class="metric-num" id="metricTotal">0</div>
+            </div>
+            <div class="metric-icon total">📂</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-data">
+              <h4>Pending</h4>
+              <div class="metric-num" id="metricPending">0</div>
+            </div>
+            <div class="metric-icon pending">⏳</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-data">
+              <h4>In Progress</h4>
+              <div class="metric-num" id="metricProgress">0</div>
+            </div>
+            <div class="metric-icon progress">⚡</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-data">
+              <h4>Completed</h4>
+              <div class="metric-num" id="metricCompleted">0</div>
+            </div>
+            <div class="metric-icon completed">✅</div>
+          </div>
+        </div>
+
+        <!-- Search, Filtering, and Sorting Controller Row -->
+        <div class="control-panel">
+          <div class="filter-group">
+            
+            <!-- Search field -->
+            <div class="search-wrapper">
+              <svg class="search-icon-svg" viewBox="0 0 24 24">
+                <path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/>
+              </svg>
+              <input class="search-input" type="text" id="taskSearch" placeholder="Search title or description...">
+            </div>
+
+            <!-- Status Filter -->
+            <select class="select-filter" id="filterStatus">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending ⏳</option>
+              <option value="in_progress">In Progress ⚡</option>
+              <option value="completed">Completed ✅</option>
+            </select>
+
+            <!-- Priority Filter -->
+            <select class="select-filter" id="filterPriority">
+              <option value="">All Priorities</option>
+              <option value="low">Low Priority (Green)</option>
+              <option value="medium">Medium Priority (Yellow)</option>
+              <option value="high">High Priority (Red)</option>
+            </select>
+
+            <!-- Sort Field -->
+            <select class="select-filter" id="sortField">
+              <option value="createdAt">Sort by: Created Date</option>
+              <option value="dueDate">Sort by: Due Date</option>
+              <option value="title">Sort by: Alphabetical</option>
+              <option value="priority">Sort by: Priority Level</option>
+              <option value="status">Sort by: Status Level</option>
+            </select>
+
+            <!-- Sort Direction -->
+            <button class="btn-icon" id="toggleSortOrderBtn" title="Toggle Sort Direction">
+              <svg style="width: 16px; height: 16px; fill: currentColor;" id="sortOrderIcon" viewBox="0 0 24 24">
+                <!-- Descending arrow icon -->
+                <path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/>
+              </svg>
+            </button>
+
+          </div>
+
+          <!-- Add Task Primary Button -->
+          <button class="btn-primary" id="openCreateTaskModalBtn">
+            <svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+            Add Task
+          </button>
+        </div>
+
+        <!-- Task List Container Grid -->
+        <div class="tasks-grid-list" id="tasksListContainer">
+          <div class="page-loader">
+            <div class="spinner"></div>
+          </div>
+        </div>
+
+        <!-- Pagination Controls Bar -->
+        <div class="control-panel" style="margin-top: 12px; justify-content: center; gap: 24px;" id="paginationControls">
+          <button class="btn-secondary" id="prevPageBtn" style="padding: 8px 16px; font-size: 13px;">← Previous</button>
+          <span style="font-size: 13px; font-weight: 500;" id="pageIndicator">Page 1 of 1</span>
+          <button class="btn-secondary" id="nextPageBtn" style="padding: 8px 16px; font-size: 13px;">Next →</button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer style="text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 48px; border-top: 1px solid hsla(0,0%,100%,0.05); padding-top: 24px;">
+      <p>&copy; 2026 SyncTask Security Operations. Relational JSON Data Layer. Designed with Premium Glassmorphism.</p>
+    </footer>
+
+  </div>
+
+  <!-- ================= DYNAMIC DIALOG MODAL (Create & Edit) ================= -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Create New Task</h3>
+        <button class="modal-close" id="closeTaskModalBtn">&times;</button>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="taskIdField">
+        
+        <div class="form-group">
+          <label class="form-label" for="taskTitle">Task Title</label>
+          <input class="form-control" type="text" id="taskTitle" placeholder="e.g. Audit API Versioning Schemas" minlength="3" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="taskDesc">Description (Optional)</label>
+          <textarea class="form-control" id="taskDesc" placeholder="Provide operational constraints, architectural notes..." rows="3" style="resize: none;"></textarea>
+        </div>
+        
+        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <label class="form-label" for="taskStatus">Status</label>
+            <select class="form-control" id="taskStatus">
+              <option value="pending">Pending ⏳</option>
+              <option value="in_progress">In Progress ⚡</option>
+              <option value="completed">Completed ✅</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="taskPriority">Priority</label>
+            <select class="form-control" id="taskPriority">
+              <option value="low">Low Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="high">High Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="taskDueDate">Due Date</label>
+          <input class="form-control" type="date" id="taskDueDate" required>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-secondary" type="button" id="cancelTaskFormBtn">Cancel</button>
+          <button class="btn-primary" type="submit" id="saveTaskSubmitBtn">
+            <span>Save Task</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading JS Client Components -->
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

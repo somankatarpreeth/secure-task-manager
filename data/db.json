@@ -1,0 +1,95 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "System Administrator",
+      "email": "admin@synctask.com",
+      "passwordHash": "$2a$10$/cREKSmakXCRnh6eNXr3k.YA0dDGHnH6lEwxejwDH.8mtPVOaJd0a",
+      "role": "admin",
+      "createdAt": "2026-05-20T08:36:59.268Z",
+      "updatedAt": "2026-05-20T08:36:59.268Z"
+    },
+    {
+      "id": 2,
+      "name": "John Doe",
+      "email": "user@synctask.com",
+      "passwordHash": "$2a$10$/cREKSmakXCRnh6eNXr3k.f/GalBGe.BguANxhi8TrbEdIS/EGUaG",
+      "role": "user",
+      "createdAt": "2026-05-20T08:36:59.268Z",
+      "updatedAt": "2026-05-20T08:36:59.268Z"
+    },
+    {
+      "id": 3,
+      "name": "preeth",
+      "email": "somankatarpreeth@gmail.com",
+      "passwordHash": "$2a$10$RyTUb9gs1/j4r8loJH0MKu1o4gcqmdj725ViX3IixyUo0l8WEXsLS",
+      "role": "user",
+      "createdAt": "2026-05-20T08:41:57.641Z",
+      "updatedAt": "2026-05-20T08:41:57.641Z"
+    },
+    {
+      "id": 4,
+      "name": "Vivek Somankatar",
+      "email": "viveksomankatar@gmail.com",
+      "passwordHash": "$2a$10$uq2I8FCFvF8riSCK5T3YB.CA3.AuDFPsv7kNAfYvpxBZBIIE7meQu",
+      "role": "user",
+      "createdAt": "2026-05-20T08:43:18.358Z",
+      "updatedAt": "2026-05-20T08:43:18.358Z"
+    },
+    {
+      "id": 5,
+      "name": "Vivek",
+      "email": "vivek281073@gmail.com",
+      "passwordHash": "$2a$10$FcYbt3q9/qbbw7BYHoVWy.v7vGoPbAJ95Bjrsp8u9SVWwaNp2eUZe",
+      "role": "admin",
+      "createdAt": "2026-05-20T08:43:45.943Z",
+      "updatedAt": "2026-05-20T08:43:45.943Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 6,
+      "title": "kjhooojoijojb",
+      "description": "bj njbj",
+      "status": "pending",
+      "priority": "medium",
+      "dueDate": "2026-05-21",
+      "userId": 3,
+      "createdAt": "2026-05-20T08:42:44.423Z",
+      "updatedAt": "2026-05-20T08:42:44.423Z"
+    },
+    {
+      "id": 5,
+      "title": "heklllll",
+      "description": "jhbhsjsjskjjsajkn",
+      "status": "pending",
+      "priority": "high",
+      "dueDate": "2026-05-21",
+      "userId": 3,
+      "createdAt": "2026-05-20T08:42:28.093Z",
+      "updatedAt": "2026-05-20T08:42:28.093Z"
+    },
+    {
+      "id": 3,
+      "title": "Build Swagger endpoint",
+      "description": "Define OpenAPI 3.0 yaml/json structures and wire the interactive Swagger UI panel.",
+      "status": "pending",
+      "priority": "medium",
+      "dueDate": "2026-05-25",
+      "userId": 2,
+      "createdAt": "2026-05-20T08:36:59.268Z",
+      "updatedAt": "2026-05-20T08:36:59.268Z"
+    },
+    {
+      "id": 4,
+      "title": "Audit system loggers",
+      "description": "Perform system-wide security audit and double-check logs to prevent leak of hashed details.",
+      "status": "pending",
+      "priority": "medium",
+      "dueDate": "2026-05-21",
+      "userId": 1,
+      "createdAt": "2026-05-20T08:36:59.268Z",
+      "updatedAt": "2026-05-20T08:36:59.268Z"
+    }
+  ]
+}
